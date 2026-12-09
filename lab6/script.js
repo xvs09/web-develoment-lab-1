@@ -1,32 +1,34 @@
-// Лаборатори 6: Theme toggle болон 3D flip card
- document.addEventListener('DOMContentLoaded', () => {
-  const themeButton = document.getElementById('themeToggle');
-  const flipCard = document.getElementById('flipCard');
-  const flipButton = document.getElementById('flipToggle');
+// Loader нуух болон Dark Mode тохируулах
+document.addEventListener('DOMContentLoaded', () => {
+    // 1. Хуудас ачаалж дуусахад Loader нуух
+    const loader = document.getElementById('loader');
+    if (loader) {
+        setTimeout(() => {
+            loader.style.display = 'none';
+        }, 500);
+    }
 
-  // Өмнө сонгосон theme байвал сэргээнэ.
-  const savedTheme = localStorage.getItem('gallery-theme');
-  if (savedTheme === 'dark') setTheme('dark');
+    // 2. Dark Mode хэрэгжүүлэх
+    const themeToggleBtn = document.getElementById('themeToggle');
+    const savedTheme = localStorage.getItem('theme');
 
-  function setTheme(theme) {
-    document.documentElement.setAttribute('data-theme', theme);
-    const isDark = theme === 'dark';
-    themeButton.textContent = isDark ? '☀️ Light Mode' : '🌙 Dark Mode';
-    themeButton.setAttribute('aria-pressed', String(isDark));
-  }
+    if (savedTheme) {
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        themeToggleBtn.textContent = savedTheme === 'dark' ? '☀️ Light Mode' : '🌙 Dark Mode';
+    }
 
-  themeButton.addEventListener('click', () => {
-    const nextTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    setTheme(nextTheme);
-    localStorage.setItem('gallery-theme', nextTheme);
-  });
+    themeToggleBtn.addEventListener('click', () => {
+        const currentTheme = document.documentElement.getAttribute('data-theme');
+        let newTheme = 'light';
 
-  function toggleFlip() {
-    const flipped = flipCard.classList.toggle('is-flipped');
-    flipButton.setAttribute('aria-pressed', String(flipped));
-    flipButton.textContent = flipped ? 'Урд тал руу буцаах ↻' : 'Карт эргүүлэх ↻';
-  }
-  flipButton.addEventListener('click', toggleFlip);
-  // Карт дээр дарахад мөн эргэнэ.
-  flipCard.addEventListener('click', toggleFlip);
- });
+        if (currentTheme !== 'dark') {
+            newTheme = 'dark';
+            themeToggleBtn.textContent = '☀️ Light Mode';
+        } else {
+            themeToggleBtn.textContent = '🌙 Dark Mode';
+        }
+
+        document.documentElement.setAttribute('data-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+    });
+});
