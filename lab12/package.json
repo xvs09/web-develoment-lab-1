@@ -1,0 +1,10 @@
+{
+  "name": "lab12-async-lottery-checker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/run-tests.js",
+    "start": "npx serve ."
+  }
+}

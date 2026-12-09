@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лаб 12 — Сугалааны дугаар шалгах</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <p class="eyebrow">ЛАБОРАТОРИ 12</p>
+      <h1>Сугалааны дугаар шалгах</h1>
+      <p>Асинхрон хүсэлт, timeout, retry болон зэрэгцээ боловсруулалт.</p>
+    </header>
+
+    <section class="panel">
+      <h2>Нэг дугаар шалгах</h2>
+      <form id="lottery-form">
+        <label for="lottery-number">6 оронтой дугаар</label>
+        <input id="lottery-number" name="number" inputmode="numeric" maxlength="6" placeholder="Жишээ: 123456" required>
+        <div class="actions">
+          <button id="submit-button" type="submit">Шалгах</button>
+          <button id="cancel-button" type="button" class="secondary" disabled>Цуцлах</button>
+        </div>
+      </form>
+      <p id="status" role="status">Бэлэн</p>
+      <ul id="results" class="results" aria-live="polite"></ul>
+    </section>
+
+    <section class="panel">
+      <h2>Хугацаа харьцуулах</h2>
+      <p>Ижил 5 дугаарыг дарааллаар, 3-аар, бүгдийг зэрэг шалгана.</p>
+      <button id="benchmark-button" type="button">Туршилт эхлүүлэх</button>
+      <ul id="benchmark-results" class="results"></ul>
+    </section>
+    <footer>Жич: mockApi.js нь жишиг сервер бөгөөд бодит сугалааны мэдээлэл шалгахгүй.</footer>
+  </main>
+</body>
+</html>
