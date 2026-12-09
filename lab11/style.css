@@ -1,0 +1,37 @@
+:root { --bg:#f5f7fa; --fg:#16202e; --accent:#0b5cad; --line:#cfd6df; --r:8px; }
+* { box-sizing: border-box; }
+body { margin:0; font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--fg); }
+header, main { max-width:960px; margin:0 auto; padding:1rem; }
+h1 { margin:.2em 0; font-size:1.75rem; }
+h2 { margin:1.5rem 0 .5rem; font-size:1.25rem; }
+
+.skip { position:absolute; left:-999px; top:0; padding:.5rem 1rem; background:var(--accent); color:#fff; z-index:10; }
+.skip:focus { left:0; }
+:focus-visible { outline:3px solid #c25e00; outline-offset:2px; }
+
+[role="tablist"] { display:flex; flex-wrap:wrap; gap:.25rem; border-bottom:2px solid var(--line); }
+[role="tab"] { font:inherit; padding:.5rem 1rem; border:0; border-bottom:3px solid transparent; margin-bottom:-2px; background:none; color:var(--fg); cursor:pointer; }
+[role="tab"][aria-selected="true"] { border-bottom-color:var(--accent); color:var(--accent); font-weight:600; }
+
+#panel { min-height:40rem; }
+.grid { list-style:none; padding:0; margin:1rem 0; display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:1rem; }
+.card { background:#fff; border:1px solid var(--line); border-radius:var(--r); overflow:hidden; }
+.thumb { display:block; width:100%; padding:0; border:0; background:none; cursor:zoom-in; }
+.thumb img { display:block; width:100%; height:auto; }
+.card-body { display:flex; justify-content:space-between; align-items:center; gap:.5rem; padding:.5rem .75rem; }
+.like { font:inherit; padding:.3rem .8rem; border:1px solid var(--accent); border-radius:999px; background:#fff; color:var(--accent); cursor:pointer; }
+.like[aria-pressed="true"] { background:var(--accent); color:#fff; }
+
+label { display:block; font-weight:600; }
+input[type="search"] { display:block; width:100%; max-width:24rem; margin-top:.25rem; padding:.5rem; font:inherit; border:1px solid #6b7280; border-radius:6px; }
+#out { margin-top:.75rem; min-height:4rem; }
+
+dialog { border:0; border-radius:var(--r); padding:1rem; max-width:min(92vw,860px); }
+dialog::backdrop { background:rgb(0 0 0 / .72); }
+dialog img { display:block; max-width:100%; height:auto; margin:0 auto; }
+figure { margin:0; }
+figcaption { margin:.5rem 0; text-align:center; }
+.lb-controls { display:flex; justify-content:center; gap:.5rem; }
+.lb-controls button { font:inherit; padding:.5rem 1rem; cursor:pointer; }
+
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior:auto; transition:none !important; animation:none !important; } }

@@ -1,0 +1,11 @@
+{
+  "name": "lab11-dom-event",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "ЛАБ 11. DOM ба Event: tab, lightbox, like, аюулгүй хайлт",
+  "scripts": {
+    "test": "node --test test/pure.test.js",
+    "start": "npx --yes serve . -l 8000"
+  }
+}

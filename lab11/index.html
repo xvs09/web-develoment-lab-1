@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ЛАБ 11 · DOM ба Event</title>
+  <meta name="description" content="Tab, lightbox, like товч, аюулгүй хайлт: гараар бүрэн удирдах боломжтой DOM ба Event лаб.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="modulepreload" href="src/pure.js">
+  <link rel="modulepreload" href="src/data.js">
+  <link rel="modulepreload" href="src/like.js">
+  <link rel="modulepreload" href="src/tabs.js">
+  <link rel="modulepreload" href="src/lightbox.js">
+  <link rel="modulepreload" href="src/echo.js">
+  <script type="module" src="src/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Үндсэн агуулга руу очих</a>
+  <header>
+    <h1>ЛАБ 11 · DOM ба Event</h1>
+    <p>Нийт like: <strong id="like-total">0</strong></p>
+  </header>
+
+  <main id="main">
+    <section aria-labelledby="h-gallery">
+      <h2 id="h-gallery">Галерей</h2>
+      <div role="tablist" aria-label="Ангилал" id="tabs" data-panel="panel">
+        <button type="button" role="tab" id="tab-all" aria-controls="panel" data-tab="all" aria-selected="true" tabindex="0">Бүгд</button>
+        <button type="button" role="tab" id="tab-nature" aria-controls="panel" data-tab="nature" aria-selected="false" tabindex="-1">Байгаль</button>
+        <button type="button" role="tab" id="tab-city" aria-controls="panel" data-tab="city" aria-selected="false" tabindex="-1">Хот</button>
+        <button type="button" role="tab" id="tab-food" aria-controls="panel" data-tab="food" aria-selected="false" tabindex="-1">Хоол</button>
+      </div>
+      <div role="tabpanel" id="panel" tabindex="0" aria-labelledby="tab-all">
+        <ul class="grid" id="grid"></ul>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-search">
+      <h2 id="h-search">Аюулгүй хайлт</h2>
+      <label for="q">Гарчгаар хайх</label>
+      <input id="q" type="search" autocomplete="off">
+      <div id="out" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <dialog id="lightbox" aria-label="Зургийн харагдац">
+    <figure>
+      <img id="lb-img" alt="" width="800" height="600">
+      <figcaption id="lb-cap" aria-live="polite"></figcaption>
+    </figure>
+    <div class="lb-controls">
+      <button type="button" id="lb-prev" aria-label="Өмнөх зураг">←</button>
+      <button type="button" id="lb-close" autofocus>Хаах (Esc)</button>
+      <button type="button" id="lb-next" aria-label="Дараагийн зураг">→</button>
+    </div>
+  </dialog>
+</body>
+</html>
